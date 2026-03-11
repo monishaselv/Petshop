@@ -1,97 +1,86 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# PetShop (React Native)
 
-# Getting Started
+PetShop is a React Native demo app for browsing pets, adding a pet with a photo, and managing a simple cart. It uses local state plus a lightweight remote layer to demonstrate app architecture, validation, and API wiring.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Setup
 
-## Step 1: Start Metro
+### Prerequisites
+- Node.js `>=18`
+- npm or Yarn
+- Xcode + CocoaPods (for iOS)
+- Android Studio (for Android)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
-
+### Install dependencies
 ```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+npm install
+# or
+yarn
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
+### iOS pods
 ```sh
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
 bundle exec pod install
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
+### Run the app
 ```sh
-# Using npm
-npm run ios
+npm run android
+# or
+yarn android
 
-# OR using Yarn
+npm run ios
+# or
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Useful scripts
+```sh
+npm run start
+npm run lint
+npm run test
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Platform Details
+- React Native `0.80.0`
+- React `19.1.0`
+- Android and iOS supported
 
-## Step 3: Modify your app
+## Key Libraries
+- Navigation: `@react-navigation/native`, `@react-navigation/native-stack`
+- Networking: `axios`
+- State management: `zustand`
+- Validation: `zod`
+- Media: `react-native-image-picker`
+- UI: `@react-native-vector-icons/ionicons`, `react-native-toast-message`
 
-Now that you have successfully run the app, let's make changes!
+## Architecture Overview
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+```
+src/
+  view/                # Screens + UI components
+    screens/           # Screen containers
+    components/        # Reusable UI
+  viewModel/           # Screen logic + orchestration
+  store/               # zustand stores (cart, pets)
+  service/remote/      # API clients, routes, models
+  hooks/               # Shared hooks (image picker, etc.)
+  constants/           # App strings, colors, images
+  navigations/         # Navigation setup
+```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+Flow:
+- Screens render UI and call `viewModel` functions.
+- ViewModels handle validation, API calls, and store updates.
+- `service/remote` contains axios setup, routes, and API wrappers.
+- `store` (zustand) holds app state (pets, cart).
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Third‑Party APIs
 
-## Congratulations! :tada:
+This app uses public/mock APIs to simulate a backend:
 
-You've successfully run and modified your React Native App. :partying_face:
+- Dog CEO API (`https://dog.ceo/api`) for fetching random dog images.
+- JSONPlaceholder API (`https://jsonplaceholder.typicode.com`) as a mock submit endpoint.
 
-### Now what?
+Reason: These APIs provide stable, free demo endpoints so the app can function without a custom backend. You can change the base URLs in `src/service/remote/utils/Constants.ts`.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
